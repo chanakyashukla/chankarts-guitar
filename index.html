@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>ChankArts Guitar — Professional Web Guitar Processor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Cpath d='M32 8 L52 18 V38 L32 56 L12 38 V18 Z' fill='none' stroke='%232fd3ff' stroke-width='4'/%3E%3Cpath d='M18 32 h6 l4 -10 l6 20 l4 -12 l3 6 h5' fill='none' stroke='%232fd3ff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-theme="neon-blue">
+
+<!-- ================= POWER / START OVERLAY ================= -->
+<div class="overlay" id="powerOverlay">
+  <div class="overlay-card">
+    <div class="logo-big">
+      <svg viewBox="0 0 64 64" width="86" height="86" aria-hidden="true">
+        <path d="M32 6 L54 17 V39 L32 58 L10 39 V17 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M17 32 h6 l4 -11 l6 22 l4 -13 l3 6 h6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="overlay-title">CHANKARTS <span>GUITAR</span></h1>
+    <p class="tagline">Professional Web Guitar Processor &middot; Tuner &middot; FX &middot; Recording &middot; Stage Visuals</p>
+    <ul class="power-checklist">
+      <li>Plug your guitar into your audio interface or line-in</li>
+      <li>Use headphones or studio monitors for the cleanest sound</li>
+      <li>For lowest latency, pick your interface under INPUT after powering on</li>
+    </ul>
+    <button class="power-btn" id="powerBtn">
+      <span class="power-ring"></span>
+      <span class="power-label">POWER ON</span>
+    </button>
+    <p class="power-status" id="powerStatus">Ready when you are.</p>
+  </div>
+</div>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+      <path d="M32 6 L54 17 V39 L32 58 L10 39 V17 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M17 32 h6 l4 -11 l6 22 l4 -13 l3 6 h6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <strong>CHANKARTS</strong>
+      <span>GUITAR</span>
+    </div>
+    <div class="preset-label" id="presetLabel">Crystal Clean</div>
+  </div>
+
+  <div class="top-actions">
+    <div class="field">
+      <label for="deviceSelect">INPUT</label>
+      <select id="deviceSelect"><option value="">Default Input</option></select>
+    </div>
+
+    <button class="chip active" id="monitorBtn" title="Software monitoring (turn off if your interface has direct monitoring)">MONITOR</button>
+
+    <div class="field master-field">
+      <label for="masterVolume">MASTER</label>
+      <div class="slider-row">
+        <input type="range" id="masterVolume" min="0" max="100" step="1" value="80">
+        <span class="value-read" id="masterVolumeVal">80</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="themeSelect">THEME</label>
+      <select id="themeSelect">
+        <option value="neon-blue">Neon Blue</option>
+        <option value="neon-red">Neon Red</option>
+        <option value="chankarts-gold">ChankArts Gold</option>
+      </select>
+    </div>
+
+    <button class="icon-btn" id="fullscreenBtn" title="Fullscreen (F)">&#9974;</button>
+  </div>
+</header>
+
+<!-- ================= TABS ================= -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab active" data-view="pedalboard">PEDALBOARD</button>
+  <button class="tab" data-view="tuner">TUNER</button>
+  <button class="tab" data-view="stage">STAGE</button>
+  <button class="tab" data-view="recorder">RECORDER</button>
+  <button class="tab" data-view="settings">SETTINGS</button>
+</nav>
+
+<main>
+  <!-- ================= PEDALBOARD ================= -->
+  <section class="view active" id="view-pedalboard">
+    <div class="preset-strip-wrap">
+      <div class="preset-strip" id="presetStrip"></div>
+      <div class="preset-tools">
+        <button class="ghost-btn" id="savePresetBtn" title="Save current settings as a custom preset">+ SAVE PRESET</button>
+        <button class="ghost-btn" id="resetChainBtn" title="Reset every pedal to its default value">RESET</button>
+      </div>
+    </div>
+
+    <div class="pedal-grid" id="pedalGrid"></div>
+
+    <div class="chain-bar">
+      <div class="chain-title">SIGNAL CHAIN</div>
+      <div class="chain-flow" id="chainFlow"></div>
+    </div>
+  </section>
+
+  <!-- ================= TUNER ================= -->
+  <section class="view" id="view-tuner">
+    <div class="tuner-wrap">
+      <div class="tuner-head">
+        <div class="tuner-note-block">
+          <div class="tuner-note" id="tunerNote">--</div>
+          <div class="tuner-octave" id="tunerOctave"></div>
+        </div>
+        <div class="tuner-side">
+          <div class="tuner-freq"><span id="tunerFreq">0.0</span> Hz</div>
+          <div class="tuner-cents" id="tunerCents">0 cents</div>
+          <div class="tuner-state" id="tunerState">PLAY A STRING</div>
+        </div>
+      </div>
+      <canvas id="tunerCanvas" height="190"></canvas>
+      <div class="tuner-strings" id="tunerStrings"></div>
+      <div class="tuner-foot">
+        <span>Chromatic tuner &middot; A4 = <b id="tunerRef">440</b> Hz</span>
+        <div class="ref-controls">
+          <button class="ghost-btn" id="refDownBtn">A4 &minus;</button>
+          <button class="ghost-btn" id="refUpBtn">A4 +</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAGE / VISUALIZER ================= -->
+  <section class="view" id="view-stage">
+    <div class="viz-wrap">
+      <canvas id="vizCanvas"></canvas>
+      <div class="viz-toolbar">
+        <div class="viz-modes" id="vizModes">
+          <button class="chip active" data-mode="scope">SCOPE</button>
+          <button class="chip" data-mode="spectrum">SPECTRUM</button>
+          <button class="chip" data-mode="bloom">BLOOM</button>
+          <button class="chip" data-mode="stage">STAGE</button>
+        </div>
+        <div class="viz-actions">
+          <button class="chip" id="vizMirrorBtn">MIRROR</button>
+          <button class="chip" id="vizGlowBtn">GLOW</button>
+          <button class="ghost-btn" id="vizFullscreenBtn">FULLSCREEN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECORDER ================= -->
+  <section class="view" id="view-recorder">
+    <div class="recorder-wrap">
+      <div class="rec-deck">
+        <button class="rec-btn" id="recBtn" title="Record (R)">
+          <span class="rec-dot"></span>
+        </button>
+        <div class="rec-info">
+          <div class="rec-timer" id="recTimer">00:00</div>
+          <div class="rec-status" id="recStatus">Ready to record your performance</div>
+        </div>
+      </div>
+      <div class="rec-note">
+        Recording captures the <b>processed</b> output exactly as you hear it — effects, master and all.
+        Takes are saved to your computer as downloadable audio files.
+      </div>
+      <div class="takes-head">
+        <h3>YOUR TAKES</h3>
+        <button class="ghost-btn" id="clearTakesBtn">CLEAR ALL</button>
+      </div>
+      <div class="takes-list" id="takesList">
+        <div class="empty-state">No takes yet. Hit record and play something beautiful.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="view" id="view-settings">
+    <div class="settings-wrap">
+      <div class="settings-col">
+        <h3>AUDIO ENGINE</h3>
+        <div class="setting">
+          <label>Input Gain <span class="value-read" id="inputGainVal">1.00</span></label>
+          <input type="range" id="inputGain" min="0" max="300" step="1" value="100">
+          <small>Boost or pad the raw input before the pedal chain.</small>
+        </div>
+        <div class="setting">
+          <label>Latency Mode</label>
+          <select id="latencyMode">
+            <option value="interactive">Ultra Low (interactive)</option>
+            <option value="balanced">Balanced</option>
+            <option value="playback">Safe (playback)</option>
+          </select>
+          <small>Applied the next time the engine starts. Use <b>RESTART ENGINE</b> below to apply it now.</small>
+        </div>
+        <div class="setting">
+          <label>Sample Rate</label>
+          <select id="sampleRate">
+            <option value="0">Device default</option>
+            <option value="44100">44.1 kHz</option>
+            <option value="48000">48 kHz</option>
+            <option value="96000">96 kHz</option>
+          </select>
+          <small>Higher sample rates give more headroom for shimmering highs, at a small CPU cost.</small>
+        </div>
+        <div class="setting">
+          <label>Monitor Volume <span class="value-read" id="monitorVolVal">100</span></label>
+          <input type="range" id="monitorVol" min="0" max="100" step="1" value="100">
+          <small>Volume of the software monitor path only (does not affect recordings).</small>
+        </div>
+
+        <div class="setting">
+          <button class="ghost-btn" id="restartEngineBtn">RESTART ENGINE</button>
+          <small>Re-initialises the audio engine and re-applies your current pedal settings.</small>
+        </div>
+
+        <h3>ENGINE STATUS</h3>
+        <div class="status-grid">
+          <div class="status-cell"><span>Sample rate</span><b id="statSampleRate">—</b></div>
+          <div class="status-cell"><span>Base latency</span><b id="statBaseLatency">—</b></div>
+          <div class="status-cell"><span>Output latency</span><b id="statOutputLatency">—</b></div>
+          <div class="status-cell"><span>Input device</span><b id="statDevice">—</b></div>
+          <div class="status-cell"><span>Context state</span><b id="statState">—</b></div>
+          <div class="status-cell"><span>Buffer size</span><b id="statBuffer">—</b></div>
+        </div>
+      </div>
+
+      <div class="settings-col">
+        <h3>STAGE &amp; INTERFACE TIPS</h3>
+        <ul class="tips">
+          <li><b>Audio interface:</b> select it under INPUT in the top bar. Disable MONITOR if your interface does direct monitoring — that removes software latency entirely.</li>
+          <li><b>Chrome / Edge / Arc</b> give the lowest latency on desktop. Use headphones when monitoring to avoid feedback.</li>
+          <li><b>Buffer size</b> is managed by your OS and browser. Close heavy tabs and apps to keep it tight.</li>
+          <li><b>Stage mode:</b> press <b>F</b> for fullscreen, <b>V</b> to jump to visuals, <b>T</b> for the tuner.</li>
+        </ul>
+
+        <h3>KEYBOARD SHORTCUTS</h3>
+        <div class="shortcut-grid">
+          <div class="shortcut"><kbd>Space</kbd><span>Bypass all effects</span></div>
+          <div class="shortcut"><kbd>1</kbd>–<kbd>9</kbd><span>Load preset 1–9</span></div>
+          <div class="shortcut"><kbd>T</kbd><span>Open tuner</span></div>
+          <div class="shortcut"><kbd>V</kbd><span>Open stage visuals</span></div>
+          <div class="shortcut"><kbd>P</kbd><span>Pedalboard</span></div>
+          <div class="shortcut"><kbd>R</kbd><span>Record / stop</span></div>
+          <div class="shortcut"><kbd>F</kbd><span>Fullscreen</span></div>
+          <div class="shortcut"><kbd>M</kbd><span>Mute monitor</span></div>
+          <div class="shortcut"><kbd>Esc</kbd><span>Exit fullscreen</span></div>
+        </div>
+
+        <h3>DATA</h3>
+        <div class="setting">
+          <button class="ghost-btn danger" id="wipeDataBtn">DELETE SAVED PRESETS &amp; SETTINGS</button>
+          <small>Everything is stored locally in your browser. Nothing ever leaves your device.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= STATUS BAR ================= -->
+<footer class="statusbar">
+  <div class="meter" title="Output level">
+    <div class="meter-fill" id="meterFill"></div>
+  </div>
+  <div class="status-items">
+    <span class="status-pill" id="statusText">STANDBY</span>
+    <span class="status-pill dim" id="statusPreset">PRESET: Crystal Clean</span>
+    <span class="status-pill dim" id="statusLatency">LATENCY: —</span>
+    <span class="status-pill dim" id="statusRate">RATE: —</span>
+    <span class="status-pill dim" id="statusDevice">INPUT: —</span>
+  </div>
+  <div class="status-hints">Space = bypass &middot; R = record &middot; T = tuner &middot; V = visuals</div>
+</footer>
+
+<script src="js/effects.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/audio-engine.js"></script>
+<script src="js/tuner.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

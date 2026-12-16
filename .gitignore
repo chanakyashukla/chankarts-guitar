@@ -1,0 +1,22 @@
+# --- macOS / Windows OS metadata (not part of the project) ---
+._*
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDE ---
+.idea/
+.vscode/
+*.swp
+
+# --- Dependencies and build output (none used by this project today;
+#     guarded so a future package.json does not get committed by accident) ---
+node_modules/
+dist/
+build/
+*.log

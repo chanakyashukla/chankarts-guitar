@@ -1,0 +1,58 @@
+/* =========================================================
+   ChankArts Guitar — Theme System
+   Three skins: Neon Blue · Neon Red · ChankArts Gold
+   ========================================================= */
+
+:root {
+  --bg:        #05070c;
+  --bg-2:      #080c15;
+  --panel:     #0b111c;
+  --panel-2:   #0e1626;
+  --line:      #17233a;
+  --line-soft: #101a2b;
+  --text:      #e8f2ff;
+  --muted:     #7d92b4;
+  --accent:    #2fd3ff;
+  --accent-2:  #0a84ff;
+  --accent-soft: rgba(47, 211, 255, 0.14);
+  --glow:      rgba(47, 211, 255, 0.55);
+  --danger:    #ff3b52;
+  --ok:        #2fe0a0;
+  --shadow:    0 18px 50px rgba(0, 0, 0, 0.55);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --font:      "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Consolas", monospace;
+}
+
+body[data-theme="neon-red"] {
+  --bg:        #0a0407;
+  --bg-2:      #12060b;
+  --panel:     #170a11;
+  --panel-2:   #1e0c15;
+  --line:      #3a1220;
+  --line-soft: #260d17;
+  --text:      #ffe9ee;
+  --muted:     #b4798a;
+  --accent:    #ff3b52;
+  --accent-2:  #ff7a45;
+  --accent-soft: rgba(255, 59, 82, 0.14);
+  --glow:      rgba(255, 59, 82, 0.55);
+  --ok:        #ffb03b;
+}
+
+body[data-theme="chankarts-gold"] {
+  --bg:        #07060a;
+  --bg-2:      #0d0b11;
+  --panel:     #12101a;
+  --panel-2:   #191524;
+  --line:      #3a2f1c;
+  --line-soft: #241d13;
+  --text:      #f8ecd2;
+  --muted:     #b7a074;
+  --accent:    #f0c04c;
+  --accent-2:  #e09b3d;
+  --accent-soft: rgba(240, 192, 76, 0.14);
+  --glow:      rgba(240, 192, 76, 0.5);
+  --ok:        #c8e064;
+}
